@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aradhya 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --pink:#ff70aa;
+ --purple:#a78bfa;
+ --white:#fff;
+}
+
+body{
+ font-family:'Poppins',sans-serif;
+ color:white;
+ min-height:100vh;
+ overflow-x:hidden;
+ background:linear-gradient(-45deg,#180d35,#51245f,#a13d78,#28134d);
+ background-size:400% 400%;
+ animation:bg 14s ease infinite;
+}
+
+@keyframes bg{
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
+}
+
+#stars,.floating{
+ position:fixed;inset:0;pointer-events:none;overflow:hidden;
+ z-index:0;
+}
+
+.star{
+ position:absolute;
+ background:white;border-radius:50%;
+ animation:twinkle 3s infinite ease-in-out;
+}
+@keyframes twinkle{
+ 0%,100%{opacity:.2;transform:scale(.7)}
+ 50%{opacity:1;transform:scale(1.5)}
+}
+
+.orb{
+ position:fixed;border-radius:50%;filter:blur(70px);
+ opacity:.3;pointer-events:none;z-index:0;
+ animation:orb 9s infinite alternate ease-in-out;
+}
+.orb.one{width:250px;height:250px;background:#ff5da2;top:5%;left:-80px}
+.orb.two{width:300px;height:300px;background:#8d65ff;bottom:0;right:-100px;animation-delay:2s}
+@keyframes orb{to{transform:translate(60px,-50px) scale(1.2)}}
+
+.page{
+ position:relative;z-index:2;
+ min-height:100vh;width:100%;
+ padding:30px 18px;
+ display:none;
+ align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+}
+.page.active{display:flex;animation:enter .8s ease both}
+@keyframes enter{
+ from{opacity:0;transform:translateY(35px) scale(.97);filter:blur(8px)}
+ to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+
+.card{
+ width:min(540px,100%);
+ padding:35px 24px;
+ border:1px solid #ffffff40;
+ border-radius:30px;
+ background:linear-gradient(145deg,#ffffff20,#ffffff08);
+ backdrop-filter:blur(18px);
+ box-shadow:0 20px 70px #0005, inset 0 0 25px #ffffff0c;
+}
+
+h1{
+ font-family:'Pacifico',cursive;
+ font-size:clamp(2.3rem,9vw,4rem);
+ line-height:1.3;
+ color:#ffd4eb;
+ text-shadow:0 0 20px #ff70aa99;
+ margin:15px 0;
+}
+
+h2{color:#ffd4eb;margin:15px 0}
+p{line-height:1.9;font-size:1rem;color:#fff0fa;margin:12px 0}
+.big{font-size:65px;animation:bounce 2s infinite ease-in-out}
+@keyframes bounce{50%{transform:translateY(-12px) rotate(5deg)}}
+
+button{
+ border:1px solid #ffffff60;
+ border-radius:40px;
+ padding:14px 23px;
+ margin:9px 4px;
+ color:white;
+ font-size:14px;
+ font-weight:600;
+ font-family:inherit;
+ background:linear-gradient(110deg,#ff62a4,#9d69ff);
+ box-shadow:0 5px 25px #ff62a455;
+ cursor:pointer;
+ transition:.3s;
+ position:relative;
+ z-index:5;
+ touch-action:manipulation;
+}
+button:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 8px 35px #ff62a499}
+button:active{transform:scale(.96)}
+button.secondary{background:#ffffff18;box-shadow:none}
+
+.tag{
+ display:inline-block;padding:7px 15px;
+ border:1px solid #ffffff50;border-radius:30px;
+ color:#ffd4eb;font-size:12px;letter-spacing:2px;
+}
+
+.progress{
+ position:fixed;top:0;left:0;height:4px;
+ background:linear-gradient(90deg,#ff70aa,#c5a0ff);
+ z-index:20;width:10%;transition:width .5s;
+ box-shadow:0 0 15px #ff70aa;
+}
+
+.top{
+ position:fixed;top:15px;right:15px;z-index:30;
+}
+.top button{padding:10px 15px;font-size:12px}
+
+.heart{
+ position:absolute;bottom:-40px;
+ animation:floatUp linear forwards;
+ opacity:.8;
+}
+@keyframes floatUp{
+ to{transform:translateY(-115vh) rotate(360deg);opacity:0}
+}
+
+.type{
+ min-height:100px;
+ font-size:1rem;
+ line-height:2;
+}
+
+.glow{
+ color:#ffd0eb;
+ text-shadow:0 0 10px #ff70aa,0 0 25px #ff70aa;
+}
+
+footer{font-size:11px;opacity:.6;margin-top:20px}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div class="orb one"></div>
+<div class="orb two"></div>
+<div class="floating" id="floating"></div>
+<div class="progress" id="progress"></div>
+
+<div class="top">
+ <button onclick="toggleMusic()" id="musicBtn">♫ Music: OFF</button>
+</div>
+
+<audio id="music" loop>
+ <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<section class="page active" id="p0">
+ <div class="card">
+  <span class="tag">A SPECIAL DAY • 15.12.2026</span>
+  <div class="big">🎀</div>
+  <h1>Hey Aradhya!</h1>
+  <p>Some days are special. And then there's the day someone like YOU was born.</p>
+  <p class="glow">Your birthday universe is ready...</p>
+  <button onclick="go(1)">ENTER THE UNIVERSE ✨</button>
+  <footer>Made with lots of friendship & a little madness.</footer>
+ </div>
+</section>
+
+<section class="page" id="p1">
+ <div class="card">
+  <div class="big">🎂</div>
+  <span class="tag">THE MAIN CHARACTER</span>
+  <h1>Happy Birthday!</h1>
+  <p>15 December. A date worth celebrating.</p>
+  <h2 class="glow">ARADHYA ✨</h2>
+  <p>Today, the universe is basically saying: everyone move aside, it's her day!</p>
+  <button onclick="go(2)">Continue 💗</button>
+ </div>
+</section>
+
+<section class="page" id="p2">
+ <div class="card">
+  <div class="big">🫶</div>
+  <h1>A Little Appreciation</h1>
+  <p>Some people make normal days memorable without even trying.</p>
+  <p>From random conversations to unforgettable memories, you deserve to know that you're appreciated.</p>
+  <p class="glow">Stay genuine. Stay amazing. Stay YOU.</p>
+  <button onclick="go(3)">Next surprise →</button>
+ </div>
+</section>
+
+<section class="page" id="p3">
+ <div class="card">
+  <div class="big">😂</div>
+  <h1>Laugh Factory</h1>
+  <p id="joke">Your daily dose of nonsense is ready.</p>
+  <button onclick="newJoke()">GENERATE JOKE 🤡</button>
+  <button class="secondary" onclick="go(4)">Next →</button>
+ </div>
+</section>
+
+<section class="page" id="p4">
+ <div class="card">
+  <div class="big">🧠</div>
+  <h1>Birthday Quiz</h1>
+  <p>What's the most important birthday activity?</p>
+  <button onclick="quiz(0)">Studying 📚</button>
+  <button onclick="quiz(1)">Eating cake 🍰</button>
+  <button onclick="quiz(0)">Doing homework ✍️</button>
+  <h2 id="quizResult"></h2>
+  <button class="secondary" onclick="go(5)">Continue →</button>
+ </div>
+</section>
+
+<section class="page" id="p5">
+ <div class="card">
+  <div class="big">🔮</div>
+  <h1>Your Fortune</h1>
+  <p id="fortune">Your birthday prediction awaits...</p>
+  <button onclick="fortune()">REVEAL MY FUTURE ✨</button>
+  <button class="secondary" onclick="go(6)">Next →</button>
+ </div>
+</section>
+
+<section class="page" id="p6">
+ <div class="card">
+  <div class="big">💌</div>
+  <h1>Compliment Machine</h1>
+  <p id="compliment">Press the button. You deserve it!</p>
+  <button onclick="compliment()">COMPLIMENT ME 💗</button>
+  <button class="secondary" onclick="go(7)">Next →</button>
+ </div>
+</section>
+
+<section class="page" id="p7">
+ <div class="card">
+  <div class="big">🌷</div>
+  <h1>A Wish For You</h1>
+  <p>May this year bring you endless happiness, confidence, success, beautiful memories and people who genuinely value you.</p>
+  <p class="glow">You deserve all the good things coming your way.</p>
+  <button onclick="celebrate()">MAKE IT RAIN 🎉</button>
+  <button class="secondary" onclick="go(8)">Next →</button>
+ </div>
+</section>
+
+<section class="page" id="p8">
+ <div class="card">
+  <div class="big">📜</div>
+  <h1>A Small Letter</h1>
+  <p class="type" id="letter"></p>
+  <button onclick="go(9)">One last thing →</button>
+ </div>
+</section>
+
+<section class="page" id="p9">
+ <div class="card">
+  <div class="big">👑</div>
+  <h1 class="glow">The Birthday Queen!</h1>
+  <p>Mission completed:</p>
+  <p>✨ Smile more<br>🎂 Eat more cake<br>📸 Take lots of pictures<br>💗 Make amazing memories<br>🌷 Enjoy every moment</p>
+  <h2>HAPPY BIRTHDAY ARADHYA!</h2>
+  <p>Stay iconic. Stay happy. Never change!</p>
+  <button onclick="celebrate()">CELEBRATE AGAIN 🎊</button>
+  <button class="secondary" onclick="go(0)">Replay ↺</button>
+ </div>
+</section>
+
+<script>
+/* STAR BACKGROUND */
+const starArea=document.getElementById("stars");
+for(let i=0;i<90;i++){
+ const s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.width=s.style.height=(1+Math.random()*3)+"px";
+ s.style.animationDelay=Math.random()*4+"s";
+ starArea.appendChild(s);
+}
+
+/* FLOATING HEARTS */
+function heart(){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.textContent=["💗","✨","🌸","💕"][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+"%";
+ h.style.fontSize=(15+Math.random()*25)+"px";
+ h.style.animationDuration=(5+Math.random()*5)+"s";
+ document.getElementById("floating").appendChild(h);
+ setTimeout(()=>h.remove(),10000);
+}
+setInterval(heart,650);
+
+/* PAGE NAVIGATION */
+let current=0;
+function go(n){
+ const old=document.getElementById("p"+current);
+ old.classList.remove("active");
+ current=n;
+ document.getElementById("p"+n).classList.add("active");
+ document.getElementById("progress").style.width=((n+1)*10)+"%";
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(n===8)typeLetter();
+}
+
+/* JOKES */
+const jokes=[
+ "Why did the cake go to school? It wanted to be a smartie! 😂",
+ "Your age is increasing, but your maturity is still buffering... 💀",
+ "Birthday calories don't count. It's officially science. 🍰",
+ "What is a birthday girl's favourite exercise? Cake-lifting! 🏋️",
+ "Breaking news: Local girl becomes queen for 24 hours. 👑"
+];
+function newJoke(){
+ document.getElementById("joke").textContent=
+ jokes[Math.floor(Math.random()*jokes.length)];
+}
+
+/* QUIZ */
+function quiz(x){
+ document.getElementById("quizResult").textContent=
+ x?"CORRECT! CAKE IS THE PRIORITY 🍰":"WRONG ANSWER. TRY AGAIN 😂";
+}
+
+/* FORTUNE */
+const fortunes=[
+ "A year full of unexpected happiness is coming! ✨",
+ "New adventures and beautiful memories await you! 🌷",
+ "Your hard work will bring you something amazing! 💗",
+ "More laughter, more confidence and more success! 👑"
+];
+function fortune(){
+ document.getElementById("fortune").textContent=
+ fortunes[Math.floor(Math.random()*fortunes.length)];
+}
+
+/* COMPLIMENTS */
+const compliments=[
+ "Your presence makes things brighter! 💗",
+ "You're one of a kind. Never forget that! ✨",
+ "You deserve to be celebrated every day! 🌸",
+ "Keep being your wonderful self! 🎀",
+ "Your energy is absolutely unmatched! 👑"
+];
+function compliment(){
+ document.getElementById("compliment").textContent=
+ compliments[Math.floor(Math.random()*compliments.length)];
+}
+
+/* TYPEWRITER */
+const message="Dear Aradhya, thank you for being a part of so many memories. I hope this new chapter brings you happiness, growth, laughter and everything you've been wishing for. Never stop believing in yourself. Keep shining, keep smiling and keep being the amazing person you are. Happy Birthday! 💗";
+let typed=false;
+function typeLetter(){
+ if(typed)return;
+ typed=true;
+ let i=0;
+ const target=document.getElementById("letter");
+ function write(){
+  if(i<message.length){
+   target.textContent+=message.charAt(i++);
+   setTimeout(write,35);
+  }
+ }
+ write();
+}
+
+/* CONFETTI */
+function celebrate(){
+ const symbols=["🎉","💗","✨","🎊","🌸","🎂","🎈"];
+ for(let i=0;i<65;i++){
+  const el=document.createElement("div");
+  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.cssText="position:fixed;z-index:50;left:"+Math.random()*100+
+  "vw;top:-40px;pointer-events:none;font-size:"+(18+Math.random()*20)+"px";
+  document.body.appendChild(el);
+  const duration=1800+Math.random()*2200;
+  el.animate([
+   {transform:"translateY(0) rotate(0deg)",opacity:1},
+   {transform:"translateY(110vh) rotate(720deg)",opacity:0}
+  ],{duration:duration,easing:"ease-in"});
+  setTimeout(()=>el.remove(),duration);
+ }
+}
+
+/* MUSIC BUTTON */
+let playing=false;
+function toggleMusic(){
+ const audio=document.getElementById("music");
+ const btn=document.getElementById("musicBtn");
+ if(!playing){
+  audio.play().then(()=>{
+   playing=true;btn.textContent="♫ Music: ON";
+  }).catch(()=>alert("Add a music.mp3 file to your GitHub repository first!"));
+ }else{
+  audio.pause();playing=false;btn.textContent="♫ Music: OFF";
+ }
+}
+</script>
+</body>
+</html>
